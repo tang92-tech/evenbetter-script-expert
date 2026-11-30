@@ -1,0 +1,29 @@
+# NOTICE
+
+2026-11-28：只借思路与清单，没有运行上游代码，没有引入评分模型。示例为本项目新写。
+
+## alchaincyf/nuwa-skill
+https://github.com/alchaincyf/nuwa-skill
+固定版本：8944932e35597bbcaf52b807e506c3900d0557c1
+借鉴：声音、思维、判断与边界的提纯思路，按规格重组五层声音卡；上游当前正文不是相同五层标题。
+许可：MIT；完整原始许可与版权声明保留于 third_party/nuwa-skill-LICENSE。
+
+## blader/humanizer
+https://github.com/blader/humanizer
+固定版本：a32f24407364c74c812b43c15926d638bee1e072
+借鉴：v4的26类AI写作模式，改写成模具配件英文口播清单和新例子。
+许可：MIT；完整原始许可与版权声明保留于 third_party/humanizer-LICENSE。
+
+## nanyin-gif/koubo-copywriter-lite
+https://github.com/nanyin-gif/koubo-copywriter-lite
+固定版本：906e7a5232fd0c1f6be995d0db2da74d54c42720
+借鉴：钩子分类、按语速算时长、抽骨架换场景的二创方法。上游自称7类，文件实际列8类；本技能按规格B2B八类。
+许可：MIT；完整原始许可与版权声明保留于 third_party/koubo-copywriter-lite-LICENSE。
+
+## TianyiDataScience/humanize
+https://github.com/TianyiDataScience/humanize
+固定版本：6dbbe508528b36dbd327b994ae6dcf3657f09fd5
+借鉴：多候选、评分、择优、未过门槛修复的过程。未使用其本地评分模型、代码或运行协议。
+许可：MIT；完整原始许可与版权声明保留于 third_party/humanize-LICENSE。
+
+koubo-copywriter-lite 原始LICENSE的版权人字段含编码异常，按原字节保留，不猜测或替换权利人。客户资料、原始字幕和第三方视频文字稿不是本项目MIT许可的再授权对象，不随通用技能发布。

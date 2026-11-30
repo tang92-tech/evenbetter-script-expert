@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+interviews/
+client-data/
+outputs/
+*.check.json
+脚本.md
+任务单.txt
+*.srt

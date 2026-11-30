@@ -1,0 +1,96 @@
+{
+  "banned": [],
+  "ai": [
+    "crucial",
+    "pivotal",
+    "landscape",
+    "seamless",
+    "cutting-edge",
+    "elevate",
+    "ensure",
+    "comprehensive",
+    "game-changer",
+    "let’s dive in",
+    "let's dive in",
+    "here's the thing",
+    "in today's world",
+    "not just",
+    "not only",
+    "a buyer asked"
+  ],
+  "disclaimers": [
+    "cannot promise",
+    "can't promise",
+    "without guessing",
+    "cannot guarantee",
+    "can't guarantee",
+    "results may vary",
+    "it depends",
+    "not guaranteed",
+    "we do not know yet",
+    "we don’t know yet",
+    "we don't know yet",
+    "these figures are only an example",
+    "only an example",
+    "not our prices",
+    "not a price offer",
+    "not a test result",
+    "the number here is an example",
+    "example number here",
+    "figures are only",
+    "figures are an example",
+    "cannot tell",
+    "not a guarantee"
+  ],
+  "actions": {
+    "drawing": [
+      "send me the drawing",
+      "send us your drawing",
+      "send your drawings",
+      "share the drawing"
+    ],
+    "photo": [
+      "send a photo",
+      "send me a photo"
+    ],
+    "condition": [
+      "message me your",
+      "tell me your operating"
+    ],
+    "comment": [
+      "comment",
+      "tell me below"
+    ],
+    "save": [
+      "save this",
+      "keep this checklist"
+    ],
+    "profile": [
+      "pinned video",
+      "visit our profile"
+    ],
+    "material": [
+      "material list"
+    ],
+    "check": [
+      "next quote",
+      "next rfq"
+    ],
+    "report": [
+      "ask which dimension the report checks",
+      "ask for the inspection report"
+    ]
+  },
+  "meta_narration": [
+    "this script",
+    "writing technique",
+    "narrative technique",
+    "writing approach",
+    "transition to",
+    "switch angles",
+    "change the angle of the story",
+    "move from that factory fact to the buying decision",
+    "from the factory fact to the buying decision",
+    "that matters to this conversation"
+  ]
+}

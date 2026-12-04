@@ -43,7 +43,16 @@ def units(text, mode, seconds):
         return result
     if any(not parts.get(name) for name in fields):
         raise ValueError('missing spoken section: '+', '.join(fields))
-    return [{'id': name, 'text': parts[name], 'target_seconds': seconds} for name in fields]
+    result = [{'id': name, 'text': parts[name], 'target_seconds': seconds} for name in fields]
+    if mode == 'interview':
+        # Each language needs matching excerpts; Chinese candidates cannot validate English.
+        for item, suffix in zip(result, ['', '（英文）']):
+            item.update(mode='interview',
+                hooks=re.findall(r'^- H[1-3][：:]\s*(.+)$', parts.get('三种开头'+suffix, ''), re.M),
+                hook=parts.get('选用开头'+suffix, ''),
+                closing_action=parts.get('下一个动作'+suffix, ''),
+                evidence=re.findall(r'^-\s+(.+)$', parts.get('具体实力或例子'+suffix, ''), re.M))
+    return result
 
 
 def stamp(path, mode, seconds=45):

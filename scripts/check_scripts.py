@@ -25,6 +25,36 @@ def body(text):
     match = re.search(r'^##\s+口播稿\s*\n(.*?)(?=^##\s|\Z)', text, re.M | re.S)
     return match.group(1).strip() if match else text.strip()
 
+def packaging_issues(item, text):
+    """Validate declared exact excerpts; never infer truth from a keyword."""
+    if item.get('mode') != 'interview':
+        return []
+    issues = []
+    hooks = item.get('hooks', [])
+    hook = item.get('hook', '')
+    if (not isinstance(hooks, list) or len(hooks) != 3
+            or any(not isinstance(h, str) or not h.strip() for h in hooks)
+            or len(set(hooks)) != 3 or not isinstance(hook, str)
+            or hook not in hooks or not text.startswith(hook)):
+        issues.append({'code': 'missing_hook', 'severity': 'error'})
+    else:
+        # Only the selected hook is timed; candidate quality still needs review.
+        zh = len(re.findall(r'[\u4e00-\u9fff]', hook))
+        en = len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", hook))
+        if zh / 4 + en * 60 / 140 > 3:
+            issues.append({'code': 'hook_over_three_seconds', 'severity': 'error'})
+    closing = item.get('closing_action', '')
+    if (not isinstance(closing, str) or not closing.strip()
+            or not text.endswith(closing) or not re.search(
+                r'发|私信|评论|留言|收藏|存下|置顶|问我|告诉我|对照|核对|send|message|comment|save|check|ask|share|tell|profile', closing, re.I)):
+        issues.append({'code': 'missing_closing_action', 'severity': 'error'})
+    evidence = item.get('evidence', [])
+    if (not isinstance(evidence, list) or not any(
+            isinstance(e, str) and len(e.strip()) >= 6 and e in text
+            and e != hook and e != closing for e in evidence)):
+        issues.append({'code': 'missing_concrete_evidence', 'severity': 'error'})
+    return issues
+
 def check(items, target=30):
     results = []
     starts = collections.defaultdict(list)
@@ -88,6 +118,8 @@ def check(items, target=30):
                     actions.add(key)
         for key in actions:
             endings[key].append(ident)
+        if not microcopy:
+            issues.extend(packaging_issues(item, text))
         results.append({'id': ident, 'estimated_seconds': round(seconds, 1), 'check_scope': 'microcopy' if microcopy else 'spoken', 'word_count': en, 'chinese_characters': zh, 'target_words': round(limit * 140 / 60, 1), 'long_sentences': long_count, 'short_sentence_ratio': round(short_ratio, 3), 'issues': issues})
     batch = []
     for opening, ids in starts.items():
@@ -98,14 +130,18 @@ def check(items, target=30):
             batch.append({'code': 'repeated_ending_action', 'action': action, 'ids': ids, 'exceeds_twice': len(ids) > 2})
     return {'note': 'Heuristic checks only; no edits or factual verification. Errors and warnings are listed separately.', 'scripts': results, 'batch_issues': batch}
 
-def load(path):
+def load(path, target=30):
     raw = sys.stdin.read() if path == '-' else Path(path).read_text(encoding='utf-8')
     if path.endswith('.json') or (path == '-' and raw.lstrip().startswith('[')):
         data = json.loads(raw)
         if not isinstance(data, list) or not data:
             raise ValueError('JSON must be a nonempty array')
         return [{'id': str(i+1), 'text': x} if isinstance(x, str) else x for i, x in enumerate(data)]
-    return [{'id': Path(path).stem, 'text': raw}]
+    item = {'id': Path(path).stem, 'text': raw}
+    if re.search(r'^用法：采访改稿\s*$', raw, re.M):
+        from stamp_script import units
+        return units(raw, 'interview', target)
+    return [item]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -113,7 +149,7 @@ def main():
     parser.add_argument('--target-seconds', type=float, default=30)
     args = parser.parse_args()
     try:
-        items = [item for path in args.paths for item in load(path)]
+        items = [item for path in args.paths for item in load(path, args.target_seconds)]
         if any(not isinstance(x, dict) or not isinstance(x.get('text'), str) or not x['text'].strip() for x in items):
             raise ValueError('Each item needs nonempty text')
         result = check(items, args.target_seconds)

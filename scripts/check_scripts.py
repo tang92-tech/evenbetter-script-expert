@@ -105,10 +105,18 @@ def check(items, target=30):
         short_threshold = 10 if zh > en else 7
         long_count = sum(n >= long_threshold for n in sentence_units)
         short_ratio = sum(n <= short_threshold for n in sentence_units) / len(sentence_units) if sentence_units else 0
-        if not microcopy and long_count < 2:
+        if not microcopy and zh <= en and long_count < 2:
             issues.append({'code': 'insufficient_long_sentences', 'severity': 'error', 'actual': long_count, 'required': 2, 'threshold': long_threshold})
-        if not microcopy and short_ratio > 0.5:
+        if not microcopy and zh <= en and short_ratio > 0.5:
             issues.append({'code': 'too_many_short_sentences', 'severity': 'warning', 'ratio': round(short_ratio, 3)})
+        # Count Chinese characters, excluding punctuation, in every spoken sentence.
+        # Commas, semicolons and newlines intentionally do not reset the count.
+        for sentence_index, sentence in enumerate(sentences, 1):
+            chars = len(re.findall(r'[\u4e00-\u9fff]', sentence))
+            if chars > 30:
+                issues.append({'code': 'chinese_sentence_too_long', 'severity': 'warning',
+                               'sentence': sentence_index, 'chinese_characters': chars,
+                               'maximum': 30, 'text': sentence})
         # Only the last sentence is considered a closing action. Canonicalize variants.
         last = sentences[-1].lower() if sentences else ''
         actions = set()

@@ -47,7 +47,9 @@
       "send me the drawing",
       "send us your drawing",
       "send your drawings",
-      "share the drawing"
+      "share the drawing",
+      "send me your drawing",
+      "send your drawing"
     ],
     "photo": [
       "send a photo",
@@ -79,6 +81,15 @@
     "report": [
       "ask which dimension the report checks",
       "ask for the inspection report"
+    ],
+    "dm": [
+      "message me",
+      "DM me",
+      "send me a message"
+    ],
+    "volume": [
+      "part number",
+      "monthly volume"
     ]
   },
   "meta_narration": [
@@ -92,5 +103,28 @@
     "move from that factory fact to the buying decision",
     "from the factory fact to the buying decision",
     "that matters to this conversation"
+  ],
+  "jargon": [
+    "residual stress",
+    "microstructure",
+    "metallography",
+    "geometric tolerance",
+    "tempering",
+    "quenching",
+    "carburizing",
+    "grain structure",
+    "HRC",
+    "surface roughness",
+    "concentricity"
+  ],
+  "identity": [
+    "I'm",
+    "I am",
+    "we've made",
+    "we make",
+    "we have made",
+    "our factory",
+    "our shop",
+    "we've been making"
   ]
 }

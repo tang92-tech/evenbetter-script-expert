@@ -117,6 +117,22 @@ def check(items, target=30):
                 issues.append({'code': 'chinese_sentence_too_long', 'severity': 'warning',
                                'sentence': sentence_index, 'chinese_characters': chars,
                                'maximum': 30, 'text': sentence})
+        # Marketing checks (v1.2): a run of choppy Chinese sentences, a missing
+        # "who we are" line, and too many peer-level terms are warnings only.
+        if not microcopy and zh > en:
+            run = 0
+            for sentence in sentences:
+                chars = len(re.findall(r'[\u4e00-\u9fff]', sentence))
+                run = run + 1 if chars < 12 else 0
+                if run >= 4:
+                    issues.append({'code': 'choppy_chinese_sentences', 'severity': 'warning', 'consecutive_short': run})
+                    break
+        if not microcopy:
+            if not any(count(text, p) for t in TABLES for p in t.get('identity', [])):
+                issues.append({'code': 'missing_identity_line', 'severity': 'warning'})
+            jargon = sorted({p for t in TABLES for p in t.get('jargon', []) if count(text, p)})
+            if len(jargon) > 2:
+                issues.append({'code': 'too_much_jargon_may_attract_peers', 'severity': 'warning', 'terms': jargon})
         # Only the last sentence is considered a closing action. Canonicalize variants.
         last = sentences[-1].lower() if sentences else ''
         actions = set()
@@ -126,6 +142,8 @@ def check(items, target=30):
                     actions.add(key)
         for key in actions:
             endings[key].append(ident)
+        if not microcopy and not actions:
+            issues.append({'code': 'missing_contact_action', 'severity': 'warning'})
         if not microcopy:
             issues.extend(packaging_issues(item, text))
         results.append({'id': ident, 'estimated_seconds': round(seconds, 1), 'check_scope': 'microcopy' if microcopy else 'spoken', 'word_count': en, 'chinese_characters': zh, 'target_words': round(limit * 140 / 60, 1), 'long_sentences': long_count, 'short_sentence_ratio': round(short_ratio, 3), 'issues': issues})

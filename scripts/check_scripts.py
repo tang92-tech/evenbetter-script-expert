@@ -154,6 +154,11 @@ def check(items, target=30):
     for action, ids in endings.items():
         if len(ids) > 1:
             batch.append({'code': 'repeated_ending_action', 'action': action, 'ids': ids, 'exceeds_twice': len(ids) > 2})
+    identity_openers = [r['id'] for r, item in zip(results, items)
+                        if re.search(r'我是|I\'m |I am ', body(item['text']))]
+    if len(results) >= 3 and len(identity_openers) > len(results) / 3:
+        batch.append({'code': 'too_many_self_intros', 'severity': 'warning', 'ids': identity_openers,
+                      'note': '一批里最多三分之一用“我是……”自我介绍，其余用“我们……”的做法带出'})
     return {'note': 'Heuristic checks only; no edits or factual verification. Errors and warnings are listed separately.', 'scripts': results, 'batch_issues': batch}
 
 def load(path, target=30):

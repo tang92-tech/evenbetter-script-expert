@@ -5,7 +5,7 @@ description: （公司简称）专用的短视频文案技能：在 evenbetter-s
 
 # （公司简称）文案技能
 
-1. 先按母版技能 evenbetter-script-expert 的全部规则写（营销六块、场景 > 干货、可以放大不能编）。母版没装就先装：https://github.com/tang92-tech/evenbetter-script-expert
+1. 先按母版技能 evenbetter-script-expert（v1.3 及以上）的全部规则写：先定主线再写句子、营销六块、场景 > 干货、按账号类型带出“我们是谁”、可以放大不能编。母版没装就先装：https://github.com/tang92-tech/evenbetter-script-expert
 2. 再读本目录下的资料，本目录和母版冲突时，以本目录为准：
    - [公司档案](company.md)：我们是谁的身份句、能对外说的实力（每条带出处）、不能说的话、联系方式
    - [市场和产品](markets.md)：各市场主推什么产品、买家是谁、用什么语言、各市场常见的痛点场景

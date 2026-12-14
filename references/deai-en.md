@@ -4,11 +4,11 @@ Adapted from blader/humanizer v4 (MIT). Categories retain upstream numbering; al
 
 |#|Pattern|Before: spoken script|After: spoken script|
 |---|---|---|---|
-|1|Not X but Y|It is not just a punch, but a production revolution.|This punch makes the hole. Show the cutting edge.|
-|2|Dramatic closers|A worn guide bush stops the press. Let that sink in.|A worn guide bush can interrupt the next job.|
-|3|Deep-sounding sayings|Precision is the currency of trust.|Check the pin diameter where it meets the bush.|
-|4|Staged run-up|Let’s dive in. Here’s the thing about ejector pins.|An ejector pin can bend if the load is uneven.|
-|5|Arguing with nobody|Don’t get me wrong. I am not saying steel is everything.|In most shops, the load and fit help narrow the steel choice.|
+|1|Not X but Y|It is not just a punch, but a production revolution.|Look at this chipped edge. That's what stops your press.|
+|2|Dramatic closers|A worn guide bush stops the press. Let that sink in.|One worn guide bush can kill your whole shift.|
+|3|Deep-sounding sayings|Precision is the currency of trust.|Check where the pin rubs the bush—that tells you the truth.|
+|4|Staged run-up|Let’s dive in. Here’s the thing about ejector pins.|See why this ejector pin bent after three days?|
+|5|Arguing with nobody|Don’t get me wrong. I am not saying steel is everything.|Don't buy harder steel yet—check the load and the fit first.|
 |6|Forced triads|Our punches deliver quality, excellence, and reliability.|Show the punch tip under a microscope.|
 |7|Repeated openings|We check the pin. We check the bush. We check the fit.|Check the pin and bush together at the mating surface.|
 |8|Dashes everywhere|The guide bush — a small part — controls alignment — every cycle.|The guide bush helps keep the tool aligned each cycle.|
@@ -31,4 +31,7 @@ Adapted from blader/humanizer v4 (MIT). Categories retain upstream numbering; al
 |25|Talking about the document|This video aims to explain the importance of pin hardness.|Hardness alone does not describe how a pin will perform.|
 |26|Explaining known background|As a toolmaker, you know molds make parts. A mold is a tool.|Which ejector pin surface is rubbing? Show that area.|
 
-Spoken-batch additions: vary A buyer asked openings; rotate send me the drawing endings; vary sentence length; use zero disclaimer sentences in the spoken body; put limitations and example labels in notes or small on-screen text. Use plain words a non-native speaker can say. Keep in most shops where a statement is industry guidance rather than company evidence. The checker only catches a subset mechanically; manually review all 26.
+Spoken-batch additions (v1.4):
+- **Kill "AI safe-hedging / manual English"**: Do NOT write stiff filler like `help narrow it down`, `can end up`, `in most shops`, `may lead to`, `tells us what the punch has to cut`, or `feel free to reach out`. Speak like a real factory owner holding the part on camera: `Stop sending only a drawing.`, `Look at this edge.`, `Here's what actually happened.`, `We don't quote until we ask three things.`
+- Keep natural spoken contractions (`don't`, `we'll`, `it's`, `that's`) and plain words a non-native founder can say smoothly on camera.
+- Vary `A buyer asked` openings; rotate `send me the drawing` endings; vary sentence length; use zero disclaimer sentences in the spoken body; put limitations and example labels in notes or small on-screen text. The checker only catches a subset mechanically; manually review all 26.

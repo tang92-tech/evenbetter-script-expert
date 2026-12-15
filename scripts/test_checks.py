@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
-from check_scripts import check, body
+from check_scripts import check, body, count
 
 class Checks(unittest.TestCase):
     def codes(self,text,target=45):
@@ -34,8 +34,8 @@ class Checks(unittest.TestCase):
         self.assertNotIn('under_duration',self.codes(' '.join(['pin']*90)))
     def test_over_duration(self):
         self.assertIn('over_duration',self.codes(' '.join(['pin']*106)))
-    def test_long_sentence_requirement(self):
-        self.assertIn('insufficient_long_sentences',self.codes('Pins fit well. Bushes fit well. Tools fit well.'))
+    def test_short_english_no_long_sentence_error(self):
+        self.assertNotIn('insufficient_long_sentences',self.codes('Pins fit well. Bushes fit well. Tools fit well.'))
         text=' '.join(['pin']*16)+'. '+' '.join(['bush']*16)+'.'
         self.assertNotIn('insufficient_long_sentences',self.codes(text))
     def test_short_ratio(self):
@@ -43,6 +43,22 @@ class Checks(unittest.TestCase):
     def test_chinese_proxy(self):
         text='这条完整的解释句需要把图纸要求和零件配合位置连在一起才能讲清原因。'*2
         self.assertNotIn('insufficient_long_sentences',self.codes(text))
+    def test_ai_phrases_and_contractions(self):
+        for text in ["Don't just order.", "We don’t just cut steel."]:
+            self.assertEqual(count(text, 'not just'), 0)
+        self.assertEqual(count("We are not just a supplier.", 'not just'), 1)
+        for phrase in ['help narrow it down', 'in most shops', 'can end up',
+                       'may lead to', 'feel free to reach out', '可以帮助您缩小范围',
+                       '有可能会导致', '一般来说', '欢迎随时联系']:
+            self.assertIn('phrase_hit', self.codes(phrase))
+
+    def test_natural_closing_actions(self):
+        for text in ['Use the link in our bio.', 'Try our bio link.',
+                     'Leave it in the comments.', 'Drop your material below.',
+                     'Comment your specs.']:
+            self.assertNotIn('missing_contact_action', self.codes(text))
+        self.assertIn('missing_contact_action', self.codes('The dropdown fits.'))
+
     def test_cli_exit_and_read_only(self):
         tool=Path(__file__).with_name('check_scripts.py')
         r=subprocess.run([sys.executable,str(tool),'-'],input=json.dumps(['We do not know yet.']),capture_output=True,text=True)

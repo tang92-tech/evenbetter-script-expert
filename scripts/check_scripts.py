@@ -17,6 +17,9 @@ def words(text):
 def count(text, phrase):
     text = text.replace('’', "'")
     phrase = phrase.replace('’', "'")
+    # Match standalone 'not just', never the suffix of do-not contractions.
+    if phrase.lower() == 'not just':
+        return len(re.findall(r"(?<![\w'])not\s+just(?!\w)", text, re.I))
     if re.search('[a-z]', phrase):
         return len(re.findall(r'(?<!\w)' + re.escape(phrase) + r'(?!\w)', text, re.I))
     return text.count(phrase)
@@ -105,8 +108,6 @@ def check(items, target=30):
         short_threshold = 10 if zh > en else 7
         long_count = sum(n >= long_threshold for n in sentence_units)
         short_ratio = sum(n <= short_threshold for n in sentence_units) / len(sentence_units) if sentence_units else 0
-        if not microcopy and zh <= en and long_count < 2:
-            issues.append({'code': 'insufficient_long_sentences', 'severity': 'error', 'actual': long_count, 'required': 2, 'threshold': long_threshold})
         if not microcopy and zh <= en and short_ratio > 0.5:
             issues.append({'code': 'too_many_short_sentences', 'severity': 'warning', 'ratio': round(short_ratio, 3)})
         # Count Chinese characters, excluding punctuation, in every spoken sentence.

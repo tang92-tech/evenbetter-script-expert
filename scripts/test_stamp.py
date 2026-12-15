@@ -1,3 +1,4 @@
+import json
 import tempfile
 from pathlib import Path
 import unittest
@@ -16,6 +17,7 @@ class StampTests(unittest.TestCase):
             file.write_text('# Script\n生成工具：Codex（实际使用技能）\n## 口播稿\nWe do not know yet.\n## 备注\nNo spoken material here.\n')
             report=stamp(file,'new',45)
             self.assertGreater(report['error_count'],0)
+            self.assertIn('1.5.0', json.dumps(report))
             self.assertEqual(verify(file)['script_sha256'],report['script_sha256'])
             stamp(file,'new',45)
             self.assertEqual(file.read_text().count('<!-- script-expert-stamp -->'),1)

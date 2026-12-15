@@ -26,9 +26,11 @@ class ChineseSentences(unittest.TestCase):
     def test_no_chinese_minimum_long_sentences_or_short_ratio(self):
         codes={x['code'] for x in self.issues('先看断口。再量间隙。把图纸发来。')}
         self.assertFalse({'insufficient_long_sentences','too_many_short_sentences'} & codes)
-    def test_english_unchanged(self):
+    def test_english_short_warning_only(self):
         codes={x['code'] for x in self.issues('Check the punch. Look at it. Send the drawing.')}
-        self.assertTrue({'insufficient_long_sentences','too_many_short_sentences'} <= codes)
+        self.assertIn('too_many_short_sentences', codes)
+        self.assertNotIn('insufficient_long_sentences', codes)
+        self.assertTrue(all(x.get('severity') == 'warning' for x in self.issues('Check the punch. Look at it. Send the drawing.') if x['code']=='too_many_short_sentences'))
     def test_warning_cli_exit_zero(self):
         result=subprocess.run([sys.executable,str(Path(__file__).with_name('check_scripts.py')),'-','--target-seconds','8'],input=json.dumps(['针'*31+'。']),capture_output=True,text=True)
         self.assertEqual(result.returncode,0)
